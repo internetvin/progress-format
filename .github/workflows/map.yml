@@ -1,0 +1,25 @@
+name: Draw the map
+on:
+  push:
+    branches: [main]
+    paths: ['PROGRESS.md', 'map/*.mjs', 'map/fonts/**', '.github/workflows/map.yml']
+permissions:
+  contents: write
+concurrency: draw-the-map
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: node map/draw.mjs PROGRESS.md map/progress
+      - run: |
+          git add -A map
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the map"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 3; done
+          exit 1
