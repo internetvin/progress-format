@@ -61,7 +61,7 @@ Fields come after the name, in any order, each at most once. ` | ` with a space 
 
 - **`after <ids>`** is required. It lists the stops that come right before this one, with spaces between the ids. All of them are needed. `after start`, on its own, means nothing comes before it. An id can belong to another outcome, when one piece of work helps both.
 - **`done <date>`** or **`dropped <date>`** is the day it happened, as YYYY-MM-DD. If nobody knows the day, use the day it was recorded.
-- **`proof <evidence>`** shows that it's true, or why it was dropped. It shows the stop itself, not a step toward it: an order shows something was bought, not that it works. A step that has its own proof can be its own stop, before the bigger one. It is either an `https://` link, or a person's exact words, written as their name, `said`, and the words in double quotes: `Sam said "nobody wants another book"`.
+- **`proof <evidence>`** shows that it's true, or why it was dropped. It shows the stop itself, not a step toward it: an order shows something was bought, not that it works. A person's words count when they say it's done, not when they ask for it. A step that has its own proof can be its own stop, before the bigger one. It is either an `https://` link, or a person's exact words, written as their name, `said`, and the words in double quotes: `Sam said "nobody wants another book"`.
 
 **`## Parked`** is optional and comes last. Under it, `- <name>` is a side idea nobody is working on. It has no id or fields.
 
@@ -77,9 +77,9 @@ Optional. The lines between `<!-- conversations -->` and `<!-- end of conversati
 - **App**: the app or model, at most 24 characters.
 - **Name**: what the conversation is called in that app, at most 60 characters, or `unnamed` if it isn't known.
 - **What it did**: at most 100 characters.
-- **Link**: an `https://` link that opens it. Leave this part out, with its ` | `, if there is none.
+- **Link**: an `https://` link, or a supported app deep link (`grokbot://`, `cursor://`, `slack://`, `linear://`, `notion://`, `obsidian://`), that opens it. Leave this part out, with its ` | `, if there is none.
 
-The newest goes at the top. A conversation has one line, and a second only if it did something different for other stops. Readers sort by date, newest first, and keep the file's order within a day. A conversation line that breaks a rule is left out, and the rest of the file still counts.
+The newest goes at the top. A conversation has one line, and a second only if it did something different for other stops. When a line is updated, it keeps the ids it already had. It isn't progress by itself: what was made, decided or set aside belongs in the stops too. Readers sort by date, newest first, and keep the file's order within a day. A conversation line that breaks a rule is left out, and the rest of the file still counts.
 
 ## Archive
 
@@ -134,7 +134,7 @@ Older versions of the file still hold a deleted outcome.
 - A stop or a parked idea has a name of at most 32 characters, and an outcome at most 80.
 - `(suggested)` at the end means the person hasn't accepted the name yet. It isn't part of the name or its length.
 - A stop's name starts with what is to be done, so an open one can't be taken for finished: `Clear out the garage`, not `Cleared-out garage` or `Garage is cleared out`. It keeps in what good looks like: `Make garage air easy to breathe`, not `Fix garage air`. The state alone says whether it's reached, so the name stays the same afterwards. A name that breaks this rule doesn't stop the file from being read. An outcome's name is the end state itself, so it can be a full sentence.
-- An outcome is one simple thing its person can picture done, not something broad or ongoing: `Complete a live build stream about making a game`, not `Stream every week`. Before adding one, ask what they see when it's finished. An outcome that breaks this rule doesn't stop the file from being read.
+- An outcome is one simple thing its person can picture done, not something broad or ongoing: `Complete a live build stream about making a game`, not `Stream every week`. Before adding one, ask what they see when it's finished. Its name covers the whole path, not only the next step. An outcome that breaks this rule doesn't stop the file from being read.
 - Names are plain words: no links, formatting, percentages, or `.`, `!`, `:` or `;` at the end.
 
 ## What has to hold together

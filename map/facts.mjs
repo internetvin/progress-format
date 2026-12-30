@@ -45,12 +45,13 @@ function readStop(raw, line, problems) {
   if (stop.done || stop.dropped) {
     const [state, key] = stop.done ? ['ticked', 'done'] : ['dropped', 'dropped'];
     if (stop.dated !== key) bad(`is ${state}, so it needs "${key}" with a date`);
-    if (!stop.proof || !/^https:\/\/\S+$|^[^\s"|][^"|]{0,39} said ".+"$/.test(stop.proof)) bad(`is ${state}, so it needs "proof" with a link, or a name and their words, like Vin said "..."`);
+    if (!stop.proof || !/^https:\/\/\S+$|^[^\s"|][^"|]{0,39} said ".+"$/.test(stop.proof)) bad(`is ${state}, so it needs "proof" with a link, or a name and their words, like Sam said "..."`);
   } else if (stop.date || stop.proof) bad('has a date or proof but is still open');
   return stop;
 }
 
 // One conversation: "- b5 | 2026-12-23 | Grok | Garage air | What it did | https://..."
+export const TALK_LINK = /^(?:https|grokbot|cursor|slack|linear|notion|obsidian):\/\/\S+$/;
 function readTalk(raw, line, bad) {
   const [ids, date, app, name, did, link, ...extra] = raw.replace(/^- /, '').split(' | ').map((f) => f.trim());
   const say = (why) => bad.push(`line ${line}: ${why}`);
@@ -62,7 +63,7 @@ function readTalk(raw, line, bad) {
       if (!value) say(`the conversation's ${what} is missing`);
       if (value.length > max) say(`the conversation's ${what} is ${value.length} characters; use at most ${max}`);
     }
-    if (link !== undefined && !/^https:\/\/\S+$/.test(link)) say('the last part of a conversation is its https:// link; leave it out if there is none');
+    if (link !== undefined && !TALK_LINK.test(link)) say('the last part of a conversation is its link (https:// or a supported app link like grokbot://); leave it out if there is none');
   }
   return bad.length > before ? null : { ids: ids.split(/\s+/), date, app, name: name === 'unnamed' ? null : name, did, link: link ?? null, line };
 }
